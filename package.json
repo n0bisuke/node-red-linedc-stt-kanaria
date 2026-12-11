@@ -1,23 +1,27 @@
 {
-  "name": "github-codespaces-node-red-class",
+  "name": "node-red-linedc-stt-kanaria",
   "version": "0.1.0",
-  "description": "",
-  "main": "index.js",
+  "description": "LINE Bot hands-on: local speech transcription with Kanaria on Node-RED + GitHub Codespaces",
   "scripts": {
     "refresh": "pkill -9 -f node-red 2>/dev/null || true; for p in 1880 3000 11434; do fuser -k ${p}/tcp 2>/dev/null || true; done",
     "port-publish": "gh codespace ports visibility 1880:public -c $CODESPACE_NAME",
-    "node-red": "npm run port-publish && node-red --userDir .node-red -D editorTheme.tours=false -D editorTheme.projects.enabled=true -D editorTheme.projects.workflow.mode='auto' -D httpRequestTimeout=600000 -D notify.message='This environment will be terminated within 10 minutes. Please download your flow immediately.' -D notify.timer=13800000"
+    "node-red": "npm run port-publish && node-red --userDir .node-red -D editorTheme.tours=false -D editorTheme.projects.enabled=true -D editorTheme.projects.workflow.mode='auto' -D httpRequestTimeout=600000 -D notify.message='This environment will be terminated within 10 minutes. Please download your flow immediately.' -D notify.timer=13800000",
+    "setup": "bash scripts/setup.sh",
+    "setup-llm": "LLM=1 bash scripts/setup.sh"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/protoout-workspace/github-codespaces-node-red-class.git"
+    "url": "git+https://github.com/n0bisuke/node-red-linedc-stt-kanaria.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": ["node-red", "line", "kanaria", "speech-to-text", "codespaces"],
+  "author": "n0bisuke",
+  "license": "MIT",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/protoout-workspace/github-codespaces-node-red-class/issues"
+    "url": "https://github.com/n0bisuke/node-red-linedc-stt-kanaria/issues"
   },
-  "homepage": "https://github.com/protoout-workspace/github-codespaces-node-red-class#readme"
+  "homepage": "https://github.com/n0bisuke/node-red-linedc-stt-kanaria#readme",
+  "dependencies": {
+    "node-red-contrib-line-messaging-api": "latest"
+  }
 }
