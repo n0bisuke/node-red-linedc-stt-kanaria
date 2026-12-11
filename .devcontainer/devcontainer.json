@@ -1,5 +1,10 @@
 {
-  "postCreateCommand": "npm i -g npm@latest && npm i -g node-red@5.0.10",
+  "name": "LINE Bot Kanaria Hands-on",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
+  },
+  "postCreateCommand": "npm i -g npm@latest && npm i -g node-red@5.0.10 && npm install && bash scripts/setup.sh",
   "forwardPorts": [1880],
   "portsAttributes": {
     "1880": {
@@ -10,6 +15,7 @@
   },
   "customizations": {
     "vscode": {
+      "extensions": ["ms-python.python"],
       "settings": {
         "files.autoSave": "afterDelay",
         "files.autoSaveDelay": 300,
